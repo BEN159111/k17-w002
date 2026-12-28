@@ -120,6 +120,10 @@ function drawStatusBar(g, T, modeId) {
   g.fillText('PO+PRE', 749.5, 32);
   g.fillText('G:L', 862, 32);
   g.fillText('75', 954.5, 32);
+  /* EQ custom name (overlay text), centred like the firmware */
+  g.textAlign = 'center';
+  g.font = '500 24px "Segoe UI","Microsoft YaHei",sans-serif';
+  g.fillText('K17 AKM', W / 2, 32);
   g.restore();
 }
 
