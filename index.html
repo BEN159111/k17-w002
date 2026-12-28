@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W002 · K17 V265002 界面展示（频谱 / 44.1k 磁带 / DSD 黑胶 / 新功能）</title>
+<style>
+:root{ --bg:#0b0d10; --panel:#12151a; --line:rgba(255,255,255,.09); --dim:#8b95a1; --txt:#dfe5ec; --accent:#3fa9ff; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -100px,#18202b 0%,#0b0d10 55%);color:var(--txt);font:15px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+header{padding:26px 28px 6px;max-width:1500px;margin:0 auto}
+h1{margin:0 0 6px;font-size:22px;font-weight:650;letter-spacing:.02em}
+h1 small{font-weight:400;color:var(--dim);font-size:13px;margin-left:10px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 10px}
+.sub b{color:#b9c6d4;font-weight:600}
+nav.tabs{max-width:1500px;margin:0 auto;padding:4px 28px 0;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{font:600 14px/1 "Segoe UI","Microsoft YaHei",sans-serif;color:#b9c6d4;background:#151a21;border:1px solid var(--line);border-radius:8px;padding:10px 18px;cursor:pointer}
+nav.tabs button.on{color:#0b0d10;background:var(--accent);border-color:var(--accent)}
+main{max-width:1500px;margin:0 auto;padding:14px 28px 30px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+.cell{min-width:0}
+.cell figure{margin:0;position:relative;cursor:zoom-in}
+.cell canvas{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#000}
+.cell .cap{display:flex;align-items:baseline;gap:8px;margin:6px 2px 0;font-size:13px;color:var(--dim)}
+.cell .cap b{color:var(--txt);font-weight:600;font-size:14px}
+.cell .cap .en{letter-spacing:.06em;font-size:11px;color:#6c7885}
+.cell .cap .swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:auto;border:1px solid rgba(255,255,255,.25)}
+section.doc{max-width:1500px;margin:0 auto;padding:6px 28px 10px;color:var(--txt)}
+section.doc h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+section.doc ul{margin:6px 0 0;padding-left:20px}
+section.doc li{margin:4px 0;font-size:13.5px;color:#c6d2df}
+section.doc code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;font-size:12.5px}
+footer{max-width:1500px;margin:0 auto;padding:8px 28px 40px;color:var(--dim);font-size:12.5px}
+footer code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;font-size:12px}
+#zoom{position:fixed;inset:0;background:rgba(4,6,9,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;z-index:50;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom canvas{width:min(96vw,1500px);height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 80px rgba(0,0,0,.7)}
+#zoom .cap{color:#c6d2df;font-size:14px;letter-spacing:.03em}
+#zoom .hint{color:var(--dim);font-size:12px}
+@media (max-width:860px){ #grid{grid-template-columns:1fr} header,main,section.doc,footer{padding-left:14px;padding-right:14px} nav.tabs{padding-left:14px;padding-right:14px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>K17 · V265002 界面展示 <small>频谱 / 44.1k 磁带 / DSD 黑胶 / 新功能 · W002</small></h1>
+  <p class="sub">画面为 <b>k17spectrum（V265002）</b> 在 qemu-mipsel 里逐像素渲染的 1020×240 静帧：7 个主题 × 3 种界面 + 5 张新功能截图。点任意画面可放大 1:1 查看。</p>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main>
+  <div id="grid"></div>
+</main>
+<section class="doc" id="news">
+  <h2>更新内容（V265002）</h2>
+  <ul>
+    <li><b>三个覆盖界面</b>（仅在官方 VU / 双频谱页进入时叠加，官方 UI 二进制与配置未改）：<b>频谱</b>（24 段 × 2 声道方块、L/R 电平条、PK 柱与数值）、<b>44.1 kHz 磁带</b>（三盘开盘带、七段码 44.1K、计时、PLAY、VOL、L/R/PK 点阵条、频率/电平坐标）、<b>DSD 黑胶</b>（转盘、唱臂、DSD 手写标、33⅓ 按键、推子与右侧示波/表盘）。</li>
+    <li><b>7 套主题</b>自动跟随官方主题色：复古橙 / 科技灰 / 冰川银 / 湖光青 / 深海蓝 / 珊瑚橙 / 天水青。无音频播放 30 秒进入「烟花」待机动画。</li>
+    <li><b>频谱</b>：去掉峰值折线；消失的方块改为空心轮廓并 4 秒渐隐。</li>
+    <li><b>磁带</b>：磁带线加粗 1px；沿线按线速度移动的高亮段（科技灰：静止段蓝 / 移动段黄，其它主题各自配色）。</li>
+    <li><b>顶栏</b>：去掉 CPU / 内存占用显示；文字整带一次合成、只重写变化的像素，消除闪烁。</li>
+    <li><b>EQ 自定义命名</b>（覆盖层自绘，不动官方）：右侧输入子菜单第 16 格「EQ自命名」图标入口 → 全屏键盘（字母页 + 官方符号页、大小写 / 光标移动、✓ ✗、光标闪烁），保存到 <code>/usr/data/k17spec_eqtext.txt</code>；EQ 选到「自定义 1..10」时顶栏中央显示该名称。</li>
+    <li><b>U 盘插拔通知</b>：插拔 U 盘时在覆盖界面中央弹出卡片（U盘已插入 / U盘已拔出），约 2.6 秒自动消失。</li>
+    <li><b>黑胶</b>：复古橙 / 冰川银 / 湖光青 三个浅色主题改为真正的黑色唱片（边缘、内边缘、标签环近黑；反光减弱），不再发灰。</li>
+    <li><b>性能</b>：LUT、定点化、raw 直写、顶栏差异写等优化；真机实测覆盖页整机 CPU 从约 88% 降到通常 ≤60%。</li>
+  </ul>
+</section>
+<section class="doc" id="notes">
+  <h2>必要说明</h2>
+  <ul>
+    <li><b>版本号 265002 是 6 位数</b>：恒大于官方 265 / 266…，刷入后官方低版本 OTA 会被拒绝（防降级覆盖）；以后只能升级到更高版本号的包。</li>
+    <li>升级方式同官方：把 zip 原样放 U 盘根目录，在机器设置里选择本地升级即可；升级后建议重启一次。</li>
+    <li>相对官方 rootfs 只动了：新增 <code>/usr/project/k17spec/</code>（覆盖层程序与素材）、<code>mq_player</code> 一处 FFT 读取补丁、<code>fiio_init.sh</code> 多启一个 k17spectrum、两处版本号。<b>mq_ui、官方配置/字体/图片未改。</b></li>
+    <li>本版<b>不再自动启动 SSH / adb</b>；U 盘诊断日志也改为<b>可选</b>：需要排查时在 U 盘根目录放一个空文件 <code>k17debug</code>，固件会把诊断日志写到 U 盘的 <code>k17spec_dbg.txt</code>。</li>
+    <li>EQ 自定义文字保存在 <code>/usr/data/k17spec_eqtext.txt</code>，升级不会清掉。</li>
+    <li>44.1k 冷启动 / 切换采样率后，官方回采链路偶尔会出现数字静音（频谱/磁带暂时无响应，黑胶不受影响，切一次格式或稍候即恢复），属官方底层行为，覆盖层无法修复。</li>
+  </ul>
+</section>
+<footer>
+  W002 · 基于 <b>V265002</b> · 与 W001 为互相独立项目 · 静态截帧：实机中频谱柱、PK、磁带卷盘、黑胶唱盘、示波器随时间实时变化。
+</footer>
+<div id="zoom"><canvas id="zcv" width="1020" height="240"></canvas><div class="cap" id="zcap"></div><div class="hint">点击任意处 / Esc 关闭</div></div>
+<script>
+const W = 1020, H = 240;
+const THEMES = [
+  { name:'复古橙', en:'RETRO ORANGE', key:0, sink:0x3b2408, bg:0xda822b, ink:0x3b2408 },
+  { name:'科技灰', en:'TECH GREY',    key:1, sink:0xc4cbd1, sbg:0x252627, bg:0x000000, ink:0x3fa9ff },
+  { name:'冰川银', en:'GLACIER',      key:2, sink:0x333333, bg:0xe5e5e5, ink:0x333333 },
+  { name:'湖光青', en:'LAKE',         key:3, sink:0x333333, bg:0x88eebd, ink:0x333333 },
+  { name:'深海蓝', en:'DEEP BLUE',    key:4, sink:0xffffff, bg:0x1f2a49, ink:0xffffff },
+  { name:'珊瑚橙', en:'CORAL',        key:5, sink:0xf2853c, bg:0x1c100e, ink:0xf2853c },
+  { name:'天水青', en:'SKY',          key:6, sink:0x50cfd0, bg:0x051212, ink:0x50cfd0 },
+];
+const MODES = [
+  { id:'spectrum', name:'频谱',       en:'SPECTRUM' },
+  { id:'tape',     name:'44.1k 磁带', en:'TAPE · 44.1 kHz' },
+  { id:'vinyl',    name:'DSD 黑胶',   en:'VINYL · DSD' },
+];
+const FEATS = [
+  { id:'feat_eqkb_letters', name:'EQ 自命名 · 键盘（字母页）', en:'V265002 NEW' },
+  { id:'feat_eqkb_symbols', name:'EQ 自命名 · 键盘（符号页，官方布局）', en:'V265002 NEW' },
+  { id:'feat_eqcell',       name:'右输入子菜单第 16 格入口（EQ自命名）', en:'V265002 NEW' },
+  { id:'feat_notif_insert', name:'U 盘插入通知', en:'V265002 NEW' },
+  { id:'feat_notif_remove', name:'U 盘拔出通知', en:'V265002 NEW' },
+];
+const hex = n => '#' + n.toString(16).padStart(6, '0');
+
+function drawStatusBar(g, T, modeId) {
+  const tech = (T.key === 1);
+  const isMode = (modeId !== 'spectrum');
+  const sbg = (tech && isMode) ? 0x000000 : (T.sbg || T.bg);
+  const sink = (tech && isMode) ? 0x3fa9ff : T.sink;
+  g.save();
+  g.fillStyle = hex(sbg); g.fillRect(0, 0, W, 48);
+  g.fillStyle = hex(sink); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.font = '500 25px "Segoe UI","Microsoft YaHei",sans-serif';
+  const fmt = (modeId === 'tape') ? '44.1K' : (modeId === 'vinyl' ? 'DSD512' : '44.1K');
+  g.fillText(fmt, 30, 32);
+  g.fillText('EQ:R&B', 152, 32);
+  g.fillText('PO+PRE', 749.5, 32);
+  g.fillText('G:L', 862, 32);
+  g.fillText('75', 954.5, 32);
+  g.restore();
+}
+
+const images = {};
+function loadImg(name) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => { images[name] = im; res(im); };
+    im.onerror = () => rej(new Error('missing ' + name));
+    im.src = 'mode_shots/' + name + '.webp';
+  });
+}
+function paintMode(cv, idx, modeId) {
+  const g = cv.getContext('2d');
+  const T = THEMES[idx];
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = hex(T.bg); g.fillRect(0, 0, W, H);
+  g.drawImage(images[modeId + '_' + idx], 0, 0);
+  drawStatusBar(g, T, modeId);
+}
+function paintFeat(cv, id) {
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.drawImage(images[id], 0, 0);
+}
+
+const zoomEl = document.getElementById('zoom');
+const zcv = document.getElementById('zcv');
+const zcap = document.getElementById('zcap');
+let zoomPaint = null;
+function openZoom(fn, cap) {
+  zoomPaint = fn;
+  fn(zcv);
+  zcap.textContent = cap;
+  zoomEl.classList.add('on');
+}
+zoomEl.addEventListener('click', () => zoomEl.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') zoomEl.classList.remove('on'); });
+
+const TABS = [{ id:'all', name:'全部' }].concat(MODES.map(m => ({ id:m.id, name:m.name }))).concat([{ id:'feat', name:'新功能' }]);
+let curTab = 'spectrum';
+const loaded = {};
+
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const list = [];
+  if (curTab === 'all' || curTab === 'feat') for (const f of FEATS) list.push({ feat: f });
+  if (curTab === 'all') { for (const M of MODES) for (let i = 0; i < THEMES.length; i++) list.unshift({ modeId: M.id, idx: i }); }
+  else if (curTab !== 'feat') { for (let i = 0; i < THEMES.length; i++) list.push({ modeId: curTab, idx: i }); }
+  for (const it of list) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    const fig = document.createElement('figure');
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    fig.appendChild(cv);
+    const cap = document.createElement('div'); cap.className = 'cap';
+    if (it.feat) {
+      const f = it.feat;
+      const fn = c => paintFeat(c, f.id);
+      fig.addEventListener('click', () => openZoom(fn, f.name));
+      cap.innerHTML = '<b>' + f.name + '</b><span class="en">' + f.en + '</span>';
+      fn(cv);
+    } else {
+      const T = THEMES[it.idx], M = MODES.find(m => m.id === it.modeId);
+      const fn = c => paintMode(c, it.idx, it.modeId);
+      fig.addEventListener('click', () => openZoom(fn, '主题 ' + it.idx + ' · ' + T.name + ' · ' + M.name));
+      cap.innerHTML = '<b>' + T.name + '</b><span>' + M.name + '</span><span class="en">' + T.en + '</span><i class="swatch" style="background:' + hex(T.bg) + '"></i>';
+      fn(cv);
+    }
+    cell.appendChild(fig); cell.appendChild(cap);
+    grid.appendChild(cell);
+  }
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  for (const tb of TABS) {
+    const b = document.createElement('button');
+    b.textContent = tb.name;
+    if (tb.id === curTab) b.className = 'on';
+    b.addEventListener('click', () => switchTab(tb.id));
+    tabs.appendChild(b);
+  }
+}
+function needImages(id) {
+  const names = [];
+  if (id === 'all' || id === 'feat') for (const f of FEATS) names.push(f.id);
+  if (id === 'all') for (const M of MODES) for (let i = 0; i < THEMES.length; i++) names.push(M.id + '_' + i);
+  else if (id !== 'feat') for (let i = 0; i < THEMES.length; i++) names.push(id + '_' + i);
+  return names;
+}
+let switching = 0;
+function switchTab(id) {
+  curTab = id;
+  buildTabs();
+  const grid = document.getElementById('grid');
+  const todo = needImages(id).filter(n => !images[n]);
+  if (!todo.length) { buildGrid(); return; }
+  grid.innerHTML = '<p style="color:#8b95a1;padding:20px 2px">加载中…</p>';
+  const tok = ++switching;
+  Promise.all(todo.map(loadImg)).then(() => { if (tok === switching) buildGrid(); })
+    .catch(err => { grid.innerHTML = '<p style="color:#ff8a80">图片加载失败：' + err.message + '</p>'; });
+}
+buildTabs();
+switchTab(curTab);
+</script>
+</body>
+</html>
