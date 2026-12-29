@@ -68,7 +68,6 @@ footer code{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;f
 <section class="doc" id="notes">
   <h2>必要说明</h2>
   <ul>
-    <li><b>版本号 265002 是 6 位数</b>：恒大于官方 265 / 266…，刷入后官方低版本 OTA 会被拒绝（防降级覆盖）；以后只能升级到更高版本号的包。</li>
     <li>升级方式同官方：把 zip 原样放 U 盘根目录，在机器设置里选择本地升级即可；升级后建议重启一次。</li>
     <li>相对官方 rootfs 只动了：新增 <code>/usr/project/k17spec/</code>（覆盖层程序与素材）、<code>mq_player</code> 一处 FFT 读取补丁、<code>fiio_init.sh</code> 多启一个 k17spectrum、两处版本号。<b>mq_ui、官方配置/字体/图片未改。</b></li>
     <li>本版<b>不再自动启动 SSH / adb</b>；U 盘诊断日志也改为<b>可选</b>：需要排查时在 U 盘根目录放一个空文件 <code>k17debug</code>，固件会把诊断日志写到 U 盘的 <code>k17spec_dbg.txt</code>。</li>
